@@ -6,44 +6,39 @@ English | [中文](README_cn.md)
 
 ### About ClawPi
 
-ClawPi is a ROS 2 mobile manipulation platform that combines a mobile base, robotic arm, perception, navigation, and voice interaction in one development workspace. We built this repository to help projects grow from a single sensor demo into a complete robot application: ClawPi can perceive its surroundings, follow paths, navigate mapped spaces, track targets, and coordinate arm actions.
+ClawPi is an intelligent mobile robot product based on ROS 2, designed for autonomous movement, visual perception, and interactive robotics projects. It combines a mecanum-wheel chassis, camera, sensors, screen interaction, and optional expansion modules to create a complete learning and development platform for mobile robotics.
 
-Hardware drivers, controllers, calibration tools, simulation descriptions, application examples, SLAM, navigation, and large-model integrations are organized as ROS 2 packages so they can be composed and extended as the project grows.
+From chassis control and sensor feedback to visual tracking, line following, mapping, navigation, voice interaction, and mobile grasping, ClawPi provides a practical path for building robots that can move through and respond to their environment.
 
-### A Mobile Robot That Can Act on What It Sees
+Whether you are a student, maker, educator, or robotics developer, ClawPi gives you a capable foundation for developing real mobile robot applications.
 
-**Mobile manipulation**: The controller layer supports chassis motion and arm control, including mecanum-style planar motion, odometry, IMU filtering, servo control, and initial-pose handling.
+### The Core: A Mobile Robot Built for Real Environments
 
-**Perception**: Camera and LiDAR launch files are paired with OpenCV, MediaPipe, YOLO, hand tracking, gesture recognition, face tracking, line following, and object tracking examples.
+ClawPi is built around movement, perception, and autonomous behavior.
 
-**Mapping and navigation**: The stack includes SLAM, RTAB-Map, RViz configurations, Nav2 navigation, map saving, localization, and waypoint-oriented road-network workflows.
+**Mecanum-Wheel Mobility**: The mecanum chassis supports omnidirectional movement for flexible indoor driving. ROS 2 examples cover keyboard control, gamepad control, velocity commands, chassis calibration, and movement-based applications.
 
-**Voice and intelligent interaction**: Offline microphone/ASR packages, voice-controlled movement and vision tasks, text-to-speech support, and large-model examples connect natural-language commands with robot actions.
+**Multi-Sensor Perception**: Camera, IMU, encoder, line sensor, and LiDAR resources support environmental sensing and robot feedback. Users can combine visual and sensor data to develop responsive robot behaviors.
+
+**Interactive Expansion**: The product supports screen display, voice interaction, and optional gripper applications, enabling richer projects that combine movement, perception, and physical interaction.
+
+### The Software Stack: From Basic Movement to Autonomous Navigation
+
+ClawPi includes a complete ROS 2 software ecosystem for mobile robot development.
+
+**Vision Applications**: OpenCV, MediaPipe, and YOLO examples support color detection, color tracking, face tracking, hand tracking, body interaction, and general-object detection.
+
+**Autonomous Navigation**: SLAM, localization, Nav2 navigation, waypoint tasks, and road-network applications provide a full workflow for mapping, planning, and autonomous movement.
+
+**Intelligent Robot Tasks**: Voice-control examples, large-model applications, smart logistics, line-following transport, navigation transport, and OpenClaw-related projects help users explore intelligent mobile robotics.
 
 ### What You Can Build
 
-- Chassis teleoperation, line following, object tracking, and self-driving behaviors
-- Arm and body coordination, hand trajectory control, and gesture-based interaction
-- Color detection, color tracking, color sorting, face tracking, and YOLO detection
-- RGB-D processing, point clouds, shape recognition, depth measurement, and target grasping
-- SLAM, map saving, Nav2 navigation, automatic transport, and road-network workflows
-- Voice control and large-model applications for movement, vision, navigation, and task execution
+**Robot Fundamentals** — Chassis driving, keyboard and gamepad control, controller communication, servo control, IMU use, linear and angular calibration, and LCD display interaction.
 
-## Architecture and Capabilities
+**Visual and Sensor Applications** — Color recognition and tracking, face tracking, hand tracking, body interaction, line following, YOLO detection, camera streaming, and sensor-driven robot behavior.
 
-### Hardware and ROS 2 Foundation
-
-- ROS 2 Python packages with standard launch, configuration, and message interfaces
-- URDF/Xacro robot description for RViz visualization and simulation-oriented development
-- Hardware abstraction for the robot controller, servos, chassis, IMU, cameras, and LiDAR
-- Configurable machine, camera, chassis, language, and microphone environments
-
-### Perception, Control, and Navigation
-
-- OpenCV, MediaPipe, and YOLO application nodes that publish robot control commands
-- SLAM and localization workflows with RViz visualization
-- Nav2 navigation with configurable maps, namespaces, and robot parameters
-- Road-network construction, waypoint navigation, visualization, and operator UI
+**Autonomous Robot Tasks** — SLAM mapping, localization, Nav2 navigation, waypoint movement, road-network navigation, visual patrol, smart logistics, line-following transport, voice-controlled movement, and mobile grasping applications.
 
 ## Official Resources
 
@@ -56,14 +51,17 @@ Hardware drivers, controllers, calibration tools, simulation descriptions, appli
 
 ## Getting Started
 
-### Prerequisites
+### Hardware Requirements
 
-- ClawPi robot and supported camera, LiDAR, and controller hardware
-- Ubuntu with ROS 2 installed and sourced
-- A configured ROS 2 workspace, typically `~/ros2_ws`
-- Dependencies required by the selected perception, navigation, or large-model example
+- ClawPi mobile robot and controller
+- Camera, sensors, and accessories supplied with the selected product configuration
+- A stable, open test area for chassis movement and navigation applications
 
-### Build the Workspace
+### Software Setup
+
+1. Follow the [official documentation](https://docs.hiwonder.com/projects/ClawPi/en/latest/) to complete product assembly, network configuration, and sensor calibration
+2. Open the ROS 2 workspace on the ClawPi controller
+3. Build and source the workspace
 
 ```bash
 cd ~/ros2_ws
@@ -71,53 +69,50 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
-Set the machine profile before launching:
-
-```bash
-export need_compile=True
-export MACHINE_TYPE=ClawPi
-```
-
-### Start the Robot Stack
+4. Launch the robot software stack
 
 ```bash
 ros2 launch bringup bringup.launch.py
 ```
 
-For focused development:
+5. Start a focused application such as keyboard control, visual tracking, SLAM, or navigation
 
 ```bash
 ros2 launch peripherals teleop_key_control.launch.py
-ros2 launch slam slam.launch.py enable_save:=false
-ros2 launch navigation navigation.launch.py map:=map_01
 ros2 launch example color_track_node.launch.py
+ros2 launch slam slam.launch.py enable_save:=false
+ros2 launch navigation navigation.launch.py
 ```
 
-Launch names and parameters are defined under `src/*/launch` and `src/*/config`. Hardware-dependent examples require the corresponding sensor or actuator to be connected and configured first.
+Refer to the [official documentation](https://docs.hiwonder.com/projects/ClawPi/en/latest/) for detailed setup instructions and application tutorials.
 
 ## Repository Structure
 
-```text
+```
 ClawPi/
 ├── src/
-│   ├── driver/                  # Chassis, arm, servo, and controller interfaces
-│   ├── peripherals/             # Camera, LiDAR, IMU, and teleoperation
-│   ├── app/                     # Application perception and control nodes
-│   ├── example/                 # Vision, manipulation, body, voice, and transport
-│   ├── slam/                    # SLAM workflows and map utilities
-│   ├── navigation/              # Nav2 navigation and RViz configurations
+│   ├── driver/                  # Controller, chassis, servo control, and SDK
+│   ├── peripherals/             # Camera, LiDAR, IMU, and remote-control support
+│   ├── interfaces/              # Shared ROS 2 messages and services
+│   ├── calibration/             # Chassis and sensor calibration tools
+│   ├── example/                 # Vision, movement, interaction, and transport examples
+│   ├── app/                     # Reusable application nodes
+│   ├── slam/                    # SLAM and mapping applications
+│   ├── navigation/              # Navigation configuration and launch files
 │   ├── road_network/            # Waypoint and road-network navigation
-│   ├── large_models/             # Model, voice, and agent runtime interfaces
-│   ├── large_models_examples/    # Large-model application examples
-│   ├── calibration/             # Motion and sensor calibration
-│   └── simulations/              # ClawPi URDF/Xacro and visualization assets
+│   ├── large_models/            # Voice and AI runtime support
+│   ├── large_models_examples/   # Voice and large-model examples
+│   ├── lcd_display_pkg/         # LCD display and camera forwarding
+│   ├── bringup/                 # Robot startup and device checks
+│   └── simulations/             # ClawPi robot model and visualization resources
+└── README.md
 ```
 
 ## Community & Support
 
 - **GitHub Issues**: Report bugs and request features
 - **Email Support**: support@hiwonder.com
-- **Documentation**: Follow the official guides for hardware setup and robot calibration
+- **Documentation**: Comprehensive guides and tutorials
 
 ## License
 
